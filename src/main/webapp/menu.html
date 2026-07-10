@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#fff;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#ff5200;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#ff5200;
+    font-weight:600;
+    border:1px solid #ff5200;
+    padding:8px 18px;
+    border-radius:8px;
+}
+
+/* RESTAURANT HEADER */
+
+.restaurant-banner{
+    background:white;
+    margin:30px 8%;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.restaurant-banner h1{
+    font-size:35px;
+    color:#222;
+    margin-bottom:10px;
+}
+
+.restaurant-banner p{
+    color:#666;
+    margin-bottom:10px;
+}
+
+.info{
+    display:flex;
+    gap:25px;
+    margin-top:15px;
+    font-weight:500;
+}
+
+.rating{
+    color:green;
+}
+
+/* MENU */
+
+.menu-section{
+    padding:0 8% 60px;
+}
+
+.section-title{
+    font-size:30px;
+    margin-bottom:25px;
+    color:#222;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.menu-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.menu-card:hover{
+    transform:translateY(-8px);
+}
+
+.menu-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.menu-content{
+    padding:18px;
+}
+
+.menu-content h3{
+    color:#222;
+    margin-bottom:8px;
+}
+
+.description{
+    color:#777;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.price-rating{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:700;
+    color:#ff5200;
+}
+
+.star{
+    background:#28a745;
+    color:white;
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.add-btn{
+    width:100%;
+    border:none;
+    background:#ff5200;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.add-btn:hover{
+    background:#e64900;
+}
+
+/* FOOTER */
+
+.footer{
+    background:#1c1c1c;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.footer p{
+    opacity:0.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .restaurant-banner h1{
+        font-size:28px;
+    }
+
+    .info{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <div class="logo">Foodie</div>
+    <a href="home.jsp" class="back-btn">← Back to Restaurants</a>
+</nav>
+
+<!-- RESTAURANT DETAILS -->
+
+<div class="restaurant-banner">
+    <h1>Meghana Foods</h1>
+    <p>South Indian • Biryani • Andhra • Chinese</p>
+
+    <div class="info">
+        <span class="rating">⭐ 4.6 Rating</span>
+        <span>⏱ 30-35 mins</span>
+        <span>📍 BTM Layout, Bengaluru</span>
+    </div>
+</div>
+
+<!-- MENU ITEMS -->
+
+<section class="menu-section">
+
+    <h2 class="section-title">Recommended Dishes</h2>
+
+    <div class="menu-grid">
+
+        <div class="menu-card">
+			<img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800" alt="Chicken Dum Biryani">
+            <div class="menu-content">
+                <h3>Chicken Dum Biryani</h3>
+                <p class="description">
+                    Authentic Hyderabad style biryani cooked with aromatic spices and tender chicken pieces.
+                </p>
+
+                <div class="price-rating">
+                    <span class="price">₹299</span>
+                    <span class="star">⭐ 4.8</span>
+                </div>
+
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398">
+            <div class="menu-content">
+                <h3>Paneer Butter Masala</h3>
+                <p class="description">
+                    Soft paneer cubes cooked in rich creamy tomato gravy with Indian spices.
+                </p>
+
+                <div class="price-rating">
+                    <span class="price">₹249</span>
+                    <span class="star">⭐ 4.7</span>
+                </div>
+
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+            <div class="menu-content">
+                <h3>Farmhouse Pizza</h3>
+                <p class="description">
+                    Loaded with fresh vegetables, mozzarella cheese and delicious toppings.
+                </p>
+
+                <div class="price-rating">
+                    <span class="price">₹399</span>
+                    <span class="star">⭐ 4.9</span>
+                </div>
+
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+            <div class="menu-content">
+                <h3>Cheese Burger</h3>
+                <p class="description">
+                    Juicy grilled burger loaded with cheese, veggies and special sauce.
+                </p>
+
+                <div class="price-rating">
+                    <span class="price">₹199</span>
+                    <span class="star">⭐ 4.5</span>
+                </div>
+
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246">
+            <div class="menu-content">
+                <h3>Veg Fried Rice</h3>
+                <p class="description">
+                    Chinese style fried rice tossed with vegetables and sauces.
+                </p>
+
+                <div class="price-rating">
+                    <span class="price">₹179</span>
+                    <span class="star">⭐ 4.4</span>
+                </div>
+
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb">
+            <div class="menu-content">
+                <h3>Chocolate Brownie</h3>
+                <p class="description">
+                    Rich chocolate brownie served warm with delicious chocolate sauce.
+                </p>
+
+                <div class="price-rating">
+                    <span class="price">₹149</span>
+                    <span class="star">⭐ 4.9</span>
+                </div>
+
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <p>© 2026 Foodie. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
